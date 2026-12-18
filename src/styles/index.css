@@ -4,12 +4,12 @@
 
 :root {
   color-scheme: light;
-  --primary: #B7DCEB;
-  --primary-dark: #7FBFE0;
-  --primary-soft: #EAF7FB;
-  --ivory: #FAF9F5;
-  --gold: #D8C9A4;
-  --text-dark: #2F3437;
+  --primary: #5D7C9E;       /* Azul empolvado (de las flores principales) */
+  --primary-dark: #1B2A41;  /* Azul marino profundo (del listón y la flor oscura) */
+  --primary-soft: #E9EFF5;  /* Azul niebla muy suave (para fondos de tarjetas) */
+  --ivory: #F8F8F6;         /* Blanco marfil limpio (como las anémonas blancas) */
+  --gold: #8A9FA3;          /* Verde eucalipto grisáceo (para líneas y detalles) */
+  --text-dark: #161E29;     /* Azul-carbón muy oscuro para excelente lectura */
 }
 
 * {
@@ -25,8 +25,8 @@ body {
   min-width: 320px;
   min-height: 100vh;
   font-family: 'Poppins', sans-serif;
-  background: #FAF9F5;
-  color: #2F3437;
+  background: #F8F8F6;
+  color: #161E29;
 }
 
 button,
@@ -36,18 +36,18 @@ textarea {
 }
 
 ::selection {
-  background: #B7DCEB;
-  color: #1F3742;
+  background: #5D7C9E;
+  color: #FFFFFF;
 }
 
 .glass-panel {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(234, 247, 251, 0.66));
-  border: 1px solid rgba(221, 234, 240, 0.95);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(233, 239, 245, 0.72));
+  border: 1px solid rgba(93, 124, 158, 0.25);
   backdrop-filter: blur(18px);
 }
 
 .gold-line {
-  background: linear-gradient(90deg, transparent, #D8C9A4, transparent);
+  background: linear-gradient(90deg, transparent, #8A9FA3, transparent);
 }
 
 .envelope-flap {
