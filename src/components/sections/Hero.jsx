@@ -120,7 +120,7 @@ export default function Hero() {
           transition={{ duration: 0.7 }}
           className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.28em] text-white/90 backdrop-blur-md"
         >
-          Digital Wedding RSVP
+          CONFIRMACION DE ASISTENCIA
         </motion.div>
 
         {/* Save the Date title */}
