@@ -1,57 +1,68 @@
+// Lee los parámetros de la URL (?nombre=...&pases=...&mesa=...)
+const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+
+const guestNameFromUrl = params?.get("nombre");
+const pasesFromUrl = params?.get("pases");
+const mesaFromUrl = params?.get("mesa");
+
 export const invitationData = {
   couple: {
-    bride: 'Mau',
-    groom: 'Dana',
+    bride: 'Dana',
+    groom: 'Mau',
     names: 'Mau & Dana',
-    monogram: 'C & C',
+    monogram: 'M & D',
   },
   guest: {
-    name: 'Rein',
-    invitationType: 'Single Guest',
-    tableNumber: 'Table 5',
-    seatNumber: 'Seat 12',
-    status: 'Pending',
-    qrCodeId: 'CC-REIN-2026',
+    name: guestNameFromUrl || 'Apreciable Invitado',
+    invitationType: pasesFromUrl
+      ? (pasesFromUrl === '1' ? '1 Pase Personal' : `${pasesFromUrl} Pases Asignados`)
+      : 'Pase Personal',
+    tableNumber: mesaFromUrl ? `Mesa ${mesaFromUrl}` : 'Por asignar',
+    seatNumber: 'Por asignar',
+    status: 'Pendiente',
+    qrCodeId: guestNameFromUrl
+      ? `MD-${guestNameFromUrl.replace(/\s+/g, '').toUpperCase().slice(0, 6)}-2027`
+      : 'MAU-DANA-2027',
   },
   event: {
-    dateLabel: 'Sabado, Agosto 07, 2027',
+    dateLabel: 'Sábado, 7 de agosto de 2027',
     timeLabel: '7:30 PM',
-    deadline: 'To be confirmed before July 18, 2026',
-    targetDate: "2027-08-07T16:00:00",
-    qrUrl: 'https://yourdomain.com/invitation/celia-christian/rein',
-    whatsappLink: 'https://wa.me/250700000000?text=Hello%20I%20need%20help%20with%20my%20invitation',
+    deadline: 'Favor de confirmar antes del 15 de julio de 2027',
+    targetDate: "2027-08-07T19:30:00",
+    qrUrl: `https://mauryd1125-pixel.github.io/blue-wedding-rsvp-react/${typeof window !== "undefined" ? window.location.search : ""}`,
+    whatsappLink: 'https://wa.me/5615011129?text=Hola%20necesito%20ayuda%20con%20mi%20invitaci%C3%B3n%20de%20boda',
   },
   hero: {
     title: 'Invitación',
-    subtitle: 'Dos Corazones, una promesa, una vida para el amor.',
+    subtitle: 'Dos corazones, una promesa, una vida para el amor.',
   },
   invitationMessage: [
-    'With immense joy and filled with love, Célia & Christian have the honor of inviting you to celebrate the most beautiful day of their lives.',
-    'Having united their hearts with the promise of sincere and eternal love, they would be very happy to have you among their loved ones to share this unique moment of happiness and emotion.',
+    'Hay momentos en la vida que son especiales por sí solos, pero compartirlos con quienes más queremos los vuelve inolvidables. Con inmensa alegría, Mau & Dana tienen el honor de invitarte a celebrar el inicio de su historia para siempre.',
+    'Después de caminar juntos y construir tantos recuerdos, ha llegado el momento de unir nuestras vidas. Nos hará inmensamente felices contar con tu presencia, tu cariño y tus mejores deseos en el día más importante de nuestras vidas.',
   ],
   schedule: [
     {
       id: 1,
-      date: 'Friday, July 17, 2026',
-      time: '10:00 a.m.',
-      title: 'Civil Marriage',
-      location: 'Bumbu town hall, Av. Mafuta No. 45',
+      date: 'Sábado, 7 de agosto de 2027',
+      time: '4:00 p.m.',
+      title: 'Ceremonia',
+      location: 'Por confirmar (Agrega aquí la iglesia o lugar)',
     },
     {
       id: 2,
-      date: 'Saturday, July 18, 2026',
+      date: 'Sábado, 7 de agosto de 2027',
       time: '7:30 p.m.',
-      title: 'Wedding Reception / Dance Party',
-      location: 'Christelle Love Hall, Tshiela Avenue, Kinshasa',
+      title: 'Recepción / Fiesta',
+      location: 'Por confirmar (Agrega aquí el salón o jardín)',
     },
   ],
   drinks: {
-    nonAlcoholic: ['Coca', 'Energy Malt', 'Fanta', 'Maltina', 'Sprite', 'Vitalo'],
-    alcoholic: ['Beaufort', 'Castel', 'Heineken', 'Legend', 'Mutzig', 'Nkoyi', 'Nkoyi Black', 'Primus', 'Tembo', 'Turbo'],
+    nonAlcoholic: ['Refresco de cola', 'Refresco de limón', 'Agua mineral', 'Agua natural', 'Limonada'],
+    alcoholic: ['Tequila', 'Whisky', 'Cerveza', 'Vino tinto', 'Vino blanco', 'Cócteles'],
   },
   stats: [
-    { label: 'Confirmed', value: 32, type: 'confirmed' },
-    { label: 'On Hold', value: 68, type: 'hold' },
-    { label: 'Cancelled', value: 0, type: 'cancelled' },
+    { label: 'Confirmados', value: 0, type: 'confirmed' },
+    { label: 'Pendientes', value: 100, type: 'hold' },
+    { label: 'Cancelados', value: 0, type: 'cancelled' },
   ],
 };
