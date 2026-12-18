@@ -24,7 +24,7 @@ export default function FooterBar() {
         </div>
       </div>
       <div className="relative border-t border-white/20 px-6 py-4 text-center text-sm text-white/85">
-        © 2026 Invitation By iPARTY, All Rights Reserved.
+        © 2027 Invitation, All Rights Reserved.
       </div>
     </footer>
   );
