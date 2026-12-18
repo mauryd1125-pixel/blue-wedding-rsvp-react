@@ -1,8 +1,8 @@
 export const invitationData = {
   couple: {
-    bride: 'Mauricio',
-    groom: 'Danae',
-    names: 'Mauricio & Danae',
+    bride: 'Mau',
+    groom: 'Dana',
+    names: 'Mau & Dana',
     monogram: 'C & C',
   },
   guest: {
