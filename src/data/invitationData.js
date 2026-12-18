@@ -17,7 +17,7 @@ export const invitationData = {
     dateLabel: 'Sabado, Agosto 07, 2027',
     timeLabel: '7:30 PM',
     deadline: 'To be confirmed before July 18, 2026',
-    targetDate: '2026-07-18T19:30:00',
+    targetDate: "2027-08-07T16:00:00",
     qrUrl: 'https://yourdomain.com/invitation/celia-christian/rein',
     whatsappLink: 'https://wa.me/250700000000?text=Hello%20I%20need%20help%20with%20my%20invitation',
   },
